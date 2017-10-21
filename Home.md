@@ -301,3 +301,11 @@ $ git commit -S -am "eat: add gpg key"
 ```go
 $ time.Now().UTC().Format(time.RFC3339)
 ```
+
+### Adding error unimplemented
+
+```go
+func (s *experimentServer) GetExperiments(ctx context.Context, msg *pb.GetExperimentsRequest) (*pb.GetExperimentsResponse, error) {
+	return nil, grpc.Errorf(codes.Unimplemented, "This method is not implement")
+}
+```
